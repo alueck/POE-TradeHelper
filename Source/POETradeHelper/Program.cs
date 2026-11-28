@@ -27,7 +27,6 @@ namespace POETradeHelper
                 .UsePlatformDetect()
                 .UseReactiveUIWithAutofac(Bootstrapper.Configure)
                 .LogToTrace()
-                .RegisterReactiveUIViewsFromEntryAssembly()
-                .WithDeveloperTools();
+                .RegisterReactiveUIViewsFromEntryAssembly();
     }
 }
