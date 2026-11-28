@@ -3,8 +3,8 @@ using System.Threading.Tasks;
 
 using POETradeHelper.Common.Contract;
 
-using SharpHook;
 using SharpHook.Data;
+using SharpHook.Simulation;
 
 namespace POETradeHelper.Common
 {

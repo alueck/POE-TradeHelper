@@ -20,7 +20,7 @@ namespace POETradeHelper
             this.uiThreadDispatcher = uiThreadDispatcher;
         }
 
-        private readonly IClipboard clipboard = ((IClassicDesktopStyleApplicationLifetime)Application.Current!.ApplicationLifetime!)!.MainWindow!.Clipboard!;
+        private readonly IClipboard clipboard = ((IClassicDesktopStyleApplicationLifetime)Application.Current!.ApplicationLifetime!).MainWindow!.Clipboard!;
 
         public async Task ClearAsync()
         {

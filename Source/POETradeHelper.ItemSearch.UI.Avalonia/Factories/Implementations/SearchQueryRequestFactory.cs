@@ -10,7 +10,7 @@ using POETradeHelper.ItemSearch.UI.Avalonia.ViewModels;
 using POETradeHelper.PathOfExileTradeApi.Models;
 using POETradeHelper.PathOfExileTradeApi.Models.Filters;
 
-using ReactiveUI;
+using ReactiveUI.Binding.Expressions;
 
 namespace POETradeHelper.ItemSearch.UI.Avalonia.Factories.Implementations
 {

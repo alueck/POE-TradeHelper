@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using System.Linq;
 using System.Threading.Tasks;
 
 using POETradeHelper.Common.Contract;
@@ -9,6 +9,7 @@ using POETradeHelper.Common.UI.Models;
 using POETradeHelper.Properties;
 
 using ReactiveUI;
+using ReactiveUI.Binding;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Signals;
 using ReactiveUI.SourceGenerators;
@@ -21,7 +22,7 @@ namespace POETradeHelper.ViewModels
     {
         public MainWindowViewModel(IEnumerable<ISettingsViewModel> settingsViewModels, IEnumerable<IInitializable> initializables)
         {
-            this.SettingsViewModels = settingsViewModels;
+            this.SettingsViewModels = settingsViewModels.ToArray();
 
             this.InitializeCommand = ReactiveCommand.CreateFromTask(() => this.InitializeAsync(initializables));
             this.SaveSettingsCommand = ReactiveCommand.Create(this.SaveSettings);

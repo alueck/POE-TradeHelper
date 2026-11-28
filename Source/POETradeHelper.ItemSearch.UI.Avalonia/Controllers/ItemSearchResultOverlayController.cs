@@ -10,7 +10,7 @@ using POETradeHelper.Common.UI;
 using POETradeHelper.ItemSearch.UI.Avalonia.ViewModels.Abstractions;
 using POETradeHelper.ItemSearch.UI.Avalonia.Views;
 
-using ReactiveUI;
+using ReactiveUI.Binding;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Disposables;
 
