@@ -16,6 +16,7 @@ using POETradeHelper.PricePrediction.Models;
 using POETradeHelper.PricePrediction.Queries;
 
 using ReactiveUI;
+using ReactiveUI.Binding;
 using ReactiveUI.SourceGenerators;
 
 using Splat;

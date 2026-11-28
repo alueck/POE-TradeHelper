@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <Nullable>enable</Nullable>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     </PropertyGroup>
@@ -10,7 +10,6 @@
         <PackageReference Include="Autofac" />
         <PackageReference Include="Autofac.Extras.DynamicProxy" />
         <PackageReference Include="Avalonia" />
-        <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" />
         <PackageReference Include="ReactiveUI.Primitives" />
     </ItemGroup>
 

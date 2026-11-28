@@ -29,7 +29,7 @@ namespace POETradeHelper.QualityOfLife.UI.Avalonia.ViewModels
         public IEnumerable<WikiType> WikiTypes { get; }
 
         [Reactive]
-        public partial WikiType SelectedWikiType { get; private set; }
+        public partial WikiType SelectedWikiType { get; set; }
 
         public Task InitializeAsync()
         {

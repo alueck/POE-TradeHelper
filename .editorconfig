@@ -83,6 +83,9 @@ dotnet_style_qualification_for_method = true:warning
 dotnet_style_qualification_for_event = true:warning
 dotnet_style_prefer_collection_expression = when_types_loosely_match:suggestion
 
+
+dotnet_diagnostic.AVA2003.severity = none
+
 [*.cs]
 csharp_preferred_modifier_order = public,private,protected,internal,file,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,required,volatile,async:warning
 

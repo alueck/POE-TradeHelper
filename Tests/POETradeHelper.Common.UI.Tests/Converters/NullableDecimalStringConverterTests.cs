@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
 
 using Avalonia.Data;
@@ -21,10 +22,7 @@ namespace POETradeHelper.Common.UI.Tests.Converters
         }
 
         [SetCulture("")]
-        [TestCase(null, "")]
-        [TestCase(10, "10")]
-        [TestCase(1.23, "1.23")]
-        [TestCase(1.2345, "1.2345")]
+        [TestCaseSource(nameof(GetConvertTestCases))]
         public void ConvertShouldReturnCorrectString(decimal? value, string expected)
         {
             var result = this.converter.Convert(value, typeof(string), null, CultureInfo.CurrentCulture);
@@ -33,11 +31,7 @@ namespace POETradeHelper.Common.UI.Tests.Converters
         }
 
         [SetCulture("de-DE")]
-        [TestCase("", null)]
-        [TestCase(null, null)]
-        [TestCase("1,23", 1.23)]
-        [TestCase("-1,23", -1.23)]
-        [TestCase("2.34", 2.34)]
+        [TestCaseSource(nameof(GetConvertBackTestCases))]
         public void ConvertBackShouldReturnCorrectDecimal(string? value, decimal? expected)
         {
             var result = this.converter.ConvertBack(value, typeof(decimal?), null, CultureInfo.CurrentCulture);
@@ -55,6 +49,29 @@ namespace POETradeHelper.Common.UI.Tests.Converters
                 .BeOfType<InvalidCastException>()
                 .Which.Message.Should().Be("'abc' is not a valid number.");
             bindingNotification.ErrorType.Should().Be(BindingErrorType.Error);
+        }
+
+        private static IEnumerable<TestCaseData<decimal?, string>> GetConvertTestCases()
+        {
+            return
+            [
+                new(null, string.Empty),
+                new(10m, "10"),
+                new(1.23m, "1.23"),
+                new(1.2345m, "1.2345"),
+            ];
+        }
+
+        private static IEnumerable<TestCaseData<string?, decimal?>> GetConvertBackTestCases()
+        {
+            return
+            [
+                new(string.Empty, null),
+                new(null, null),
+                new("1,23", 1.23m),
+                new("-1,23", -1.23m),
+                new("2,34", 2.34m),
+            ];
         }
     }
 }

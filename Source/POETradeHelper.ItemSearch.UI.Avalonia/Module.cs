@@ -4,7 +4,7 @@ using POETradeHelper.Common.Contract;
 using POETradeHelper.ItemSearch.UI.Avalonia.ViewModels;
 using POETradeHelper.ItemSearch.UI.Avalonia.Views;
 
-using ReactiveUI;
+using ReactiveUI.Binding;
 
 namespace POETradeHelper.ItemSearch.UI.Avalonia;
 
